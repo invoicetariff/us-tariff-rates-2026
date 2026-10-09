@@ -1,22 +1,22 @@
 # US Tariff Rates 2026 — Stacked Rate Dataset (Section 301 / 232 / IEEPA / Fees)
 
-Machine-readable snapshot of the non-MFN layers of United States import tariffs for 2026: China and Global Section 301 programs, Section 232 measures, Section 338, the historical IEEPA layer, and the FY2026 MPF/HMF fee table. Every rate line carries its legal basis and a source link.
+Machine-readable snapshot of the non-MFN layers of United States import tariffs for 2026: China and Global Section 301 programs, Section 232 measures, Section 338, the historical IEEPA layer, and the FY2027 MPF/HMF fee table. Every rate line carries its legal basis and a source link.
 
 **Live calculator: https://invoicetariff.com** (free, no sign-up)
 
 ## What's inside
 
-`ruleset-seed.json` — version **0.3.2**, as of **2026-09-24**:
+`ruleset-seed.json` — version **0.3.4**, as of **2026-10-07**:
 
 | Layer | Contents |
 |---|---|
-| `china301` | 17 China Section 301 lines (Lists 1–4A) with legal basis, e.g. List 4A @ 7.5% |
+| `china301` | 25 China Section 301 lines (Lists 1–4A + the 2026 four-year-review additions, e.g. lithium batteries 85076000 @ 25%) with legal basis |
 | `china301Exclusions` | exclusion windows with expiry dates |
 | `global301` | the 2026 Global Section 301 program (effective 2026-07-24): 60 country tiers (China tier = 12.5%) + 39 HTS-prefix exclusions |
 | `section232` | 8 measures, e.g. steel/aluminium articles @ 50% (from 2025-06-04) |
 | `section338` | 3 Section 338 lines |
 | `ieepaHistorical` | IEEPA fentanyl tariff (10%), terminated by the 2026-02-24 Supreme Court ruling — kept for audit trail |
-| `fees` | FY2026 fee table: MPF 0.3464% (min $33.58 / max $651.50), HMF 0.125%, informal entry tiers |
+| `fees` | FY2027 fee table (from 2026-10-01): MPF 0.3464% (min $34.58 / max $670.86), HMF 0.125%, informal entry tiers |
 | `mfn` | curated MFN reference rows (460+ high-frequency 8-digit codes) for context |
 | `changelog` pointers | machine-readable rule-change feed: [changelog.json](https://github.com/invoicetariff/invoicetariff/blob/main/data/changelog.json) |
 
@@ -36,7 +36,7 @@ print(mfn["general"], "MFN;", [f'{c["list"]} {c["rate"]}%' for c in c301], "Sect
 tier = next(t for t in rs["global301"]["tiers"] if t["country"] == "CN")
 print(tier["rate"], "% global 301 (", tier["legalBasis"], ")")
 
-# 3. FY2026 fees
+# 3. FY2027 fees
 mpf = rs["fees"][0]
 print(mpf["mpfRate"], "% MPF, min", mpf["mpfMin"], "max", mpf["mpfMax"])
 ```
@@ -44,8 +44,9 @@ print(mpf["mpfRate"], "% MPF, min", mpf["mpfMin"], "max", mpf["mpfMax"])
 ## Quality & provenance
 
 - MFN rows: USITC Harmonized Tariff Schedule (official `general` column).
-- ⚠️ v0.3.x is a Phase-1 snapshot: except the FY2026 fee table, rate lines carry `sample`/`unverified` flags — estimates, not certified customs values. `meta.nextHardDates` tracks pending verification dates (FY2027 MPF on 2026-10-01, China exclusions review on 2026-11-10).
+- ⚠️ v0.3.x is a Phase-1 snapshot: except the FY2027 fee table, rate lines carry `sample`/`unverified` flags — estimates, not certified customs values. `meta.nextHardDates` tracks pending verification dates (China exclusions/truce review on 2026-11-10, semiconductors/pharma 232 scope refinements).
 - Part of [invoicetariff](https://github.com/invoicetariff/invoicetariff) — the stacked-rate engine behind https://invoicetariff.com/tariff-calculator and the [Tariff Change Radar](https://invoicetariff.com/radar).
+- CSV extracts (CC BY 4.0) & citation guide: https://invoicetariff.com/en/tariff-data
 - Updated monthly.
 
 ## License
