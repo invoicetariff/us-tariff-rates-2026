@@ -6,18 +6,18 @@ Machine-readable snapshot of the non-MFN layers of United States import tariffs 
 
 ## What's inside
 
-`ruleset-seed.json` — version **0.3.4**, as of **2026-10-07**:
+`ruleset-seed.json` — version **0.3.5**, as of **2026-11-25**:
 
 | Layer | Contents |
 |---|---|
-| `china301` | 25 China Section 301 lines (Lists 1–4A + the 2026 four-year-review additions, e.g. lithium batteries 85076000 @ 25%) with legal basis |
+| `china301` | 23 China Section 301 lines (Lists 2–4A + the 2026 four-year-review additions, e.g. lithium batteries 85076000 @ 25%) with legal basis |
 | `china301Exclusions` | exclusion windows with expiry dates |
 | `global301` | the 2026 Global Section 301 program (effective 2026-07-24): 60 country tiers (China tier = 12.5%) + 39 HTS-prefix exclusions |
 | `section232` | 8 measures, e.g. steel/aluminium articles @ 50% (from 2025-06-04) |
 | `section338` | 3 Section 338 lines |
 | `ieepaHistorical` | IEEPA fentanyl tariff (10%), terminated by the 2026-02-24 Supreme Court ruling — kept for audit trail |
 | `fees` | FY2027 fee table (from 2026-10-01): MPF 0.3464% (min $34.58 / max $670.86), HMF 0.125%, informal entry tiers |
-| `mfn` | curated MFN reference rows (460+ high-frequency 8-digit codes) for context |
+| `mfn` | curated MFN reference rows (484 high-frequency 8-digit codes) for context |
 | `changelog` pointers | machine-readable rule-change feed: [changelog.json](https://github.com/invoicetariff/invoicetariff/blob/main/data/changelog.json) |
 
 ## Quick look (Python)
@@ -37,14 +37,14 @@ tier = next(t for t in rs["global301"]["tiers"] if t["country"] == "CN")
 print(tier["rate"], "% global 301 (", tier["legalBasis"], ")")
 
 # 3. FY2027 fees
-mpf = rs["fees"][0]
+mpf = next(f for f in rs["fees"] if f["fiscalYear"] == 2027)
 print(mpf["mpfRate"], "% MPF, min", mpf["mpfMin"], "max", mpf["mpfMax"])
 ```
 
 ## Quality & provenance
 
 - MFN rows: USITC Harmonized Tariff Schedule (official `general` column).
-- ⚠️ v0.3.x is a Phase-1 snapshot: except the FY2027 fee table, rate lines carry `sample`/`unverified` flags — estimates, not certified customs values. `meta.nextHardDates` tracks pending verification dates (China exclusions/truce review on 2026-11-10, semiconductors/pharma 232 scope refinements).
+- ⚠️ v0.3.5 status: the MFN codes, China Section 301 lines, Global 301 tiers, and the FY2026/FY2027 fee tables are source-verified per their dated annotations (2026-11-25 line-by-line review against USITC HTS 2026 Revision 23 + Federal Register). Still annotated: 4 MFN codes that only carry 10-digit subrows (`sample`), the chapter-level Section 232/338 scopes (`unverifiedScope`), and the informal-entry fee tiers — estimates, not certified customs values. `meta.nextHardDates` tracks pending dates (China truce review on 2027-01-10; the 178 China 301 exclusions and the port-fee suspension were extended through 2027-01-09 via the Federal Register).
 - Part of [invoicetariff](https://github.com/invoicetariff/invoicetariff) — the stacked-rate engine behind https://invoicetariff.com/tariff-calculator and the [Tariff Change Radar](https://invoicetariff.com/radar).
 - CSV extracts (CC BY 4.0) & citation guide: https://invoicetariff.com/en/tariff-data
 - Updated monthly.
